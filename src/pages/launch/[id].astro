@@ -1,0 +1,32 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getLaunchBy } from "../../services/spacex";
+import { getSpaceXLaunches } from "../../services/spacex";
+
+export const prerender = false;     //server side rendering
+
+const { id } = Astro.params
+
+const launch = await getLaunchBy({ id: id! });
+
+//si se hace estatico, descomentar esto y eliminar la linea de arriba del prerender
+/*
+export async function getStaticPaths() {
+    const launches = await getSpaceXLaunches();
+
+    return launches.map((launch) => ({
+        params: { id: launch.id }
+    }))
+}
+*/
+
+---
+
+<Layout title={`Lanzamiento ${id}`}>
+    <article class="flex flex-col gap-y-4">
+        <img class="w-52 h-auto" src={launch.image.image_url} alt={launch.name} />
+        <h2 class="text-4xl text-white font-bold">Lanzamiento {launch.name}</h2>
+        <p class="text-lg">{launch.status.name}</p>
+        {launch.id}
+    </article>
+</Layout>

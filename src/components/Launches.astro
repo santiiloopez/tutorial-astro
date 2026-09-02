@@ -1,0 +1,38 @@
+---
+import CardLaunch from "../components/CardLaunch.astro"
+import { getSpaceXLaunches } from "../services/spacex";
+
+const results = await getSpaceXLaunches();
+---
+
+<div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    {
+        results.map(
+            (result) => 
+            <CardLaunch
+                id={result.id}
+                img={result.image.image_url}
+                success={result.status.abbrev !== "Failure"}
+                flightNumber={result.name}
+                details={result.status.description}
+            />
+                
+        )
+    }
+</div>
+
+
+<!--
+ <div class="flex flex-col gap-4 rounded-lg bg-white p-4 shadow-md">
+    <h2 class="text-xl font-bold">{result.name}</h2>
+    <p class="text-gray-600">{result.net}</p>
+    <p class="text-gray-600">{result.status?.name}</p>
+    <a href={result.url} target="_blank" rel="noopener noreferrer" class="text-blue-500 hover:underline">More Info</a>
+</div>
+
+
+<article>           
+    <img src={result.image.image_url} alt="" />
+    <h2>Launch #{result.id}</h2>
+</article>
+-->
